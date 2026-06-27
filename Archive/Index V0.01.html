@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Cles des Mots</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+	/* IMAGE BAR */
+	.image-bar {
+	    width: 100%;
+	    height: 150px; /* Adjust height as needed */
+	    overflow: hidden;
+	}
+
+	.image-bar img {
+    		width: 100%;
+    		height: 100%;
+    		object-fit: cover;
+    		display: block;
+	}
+
+        /* NAVIGATION BAR */
+        nav {
+            background: #222;
+            color: white;
+            padding: 15px 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 0;
+            padding: 0;
+        }
+
+	li a {
+		display:block
+		padding: 8px 12px;
+		text-decoration: none;
+		color: inherit;
+	}
+
+	li a:hover {
+		background: #222;
+	}
+
+        nav li {
+            cursor: pointer;
+            font-weight: bold;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav li:hover {
+            color: #ffcc00;
+        }
+
+        /* DROPDOWN */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #222;
+            padding: 10px 0;
+            list-style: none;
+            margin: 0;
+            border-radius: 4px;
+            min-width: 180px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .dropdown-content li {
+            padding: 10px 20px;
+            white-space: nowrap;
+            font-weight: normal;
+        }
+
+        .dropdown-content li:hover {
+            background: #333;
+            color: #ffcc00;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* CAROUSEL CONTAINER */
+        .carousel {
+            width: 100%;
+            max-width: 900px;
+            height: 450px;
+            margin: 40px auto;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .carousel img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            position: absolute;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .carousel img.active {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="image-bar">
+    	<img src="https://picsum.photos/id/1005/1600/300" alt="Choir Header Image">
+    </div>
+    <!-- NAVIGATION -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+
+            <li class="dropdown">
+                About
+                <ul class="dropdown-content">
+                    <li><a href="History.html">Choir History</a></li>
+                    <li><a href="Committee.html">The Committee</a></li>
+                    <li><a href="Repertoire.html">Repertoire</a></li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+		Coming Events
+                <ul class="dropdown-content">
+                    <li><a href="Concert1.html">Spring Concert</a></li>
+                    <li><a href="Concert2.html">Anniversary Concert</a></li>
+                    <li><a href="Concert3.html">Winter Concert</a></li>
+                </ul>
+	    </li>
+            <li class="dropdown">
+		Products
+                <ul class="dropdown-content">
+                    <li><a href="Sale_Partitions.html">Partitions</a></li>
+                    <li><a href="Sale_CDs.html">CDs</a></li>
+                    <li><a href="Sale_Web_Services.html">Web Services</a></li>
+                </ul>
+            	<li><a href="Choir_Password.html">Choir Area</a></li>
+            	<li><a href="Contact.html">Contact</a></li>
+            	<li><a href="Partners.html">Partners</a></li>
+	    </li>
+        </ul>
+    </nav>
+
+    <!-- IMAGE CAROUSEL -->
+    <div class="carousel">
+        <img src="https://picsum.photos/id/1015/900/450" class="active">
+        <img src="https://picsum.photos/id/1025/900/450">
+        <img src="https://picsum.photos/id/1035/900/450">
+        <img src="https://picsum.photos/id/1045/900/450">
+    </div>
+
+    <script>
+        const images = document.querySelectorAll('.carousel img');
+        let index = 0;
+
+        function rotateImages() {
+            images[index].classList.remove('active');
+            index = (index + 1) % images.length;
+            images[index].classList.add('active');
+        }
+
+        setInterval(rotateImages, 3000);
+    </script>
+
+</body>
+</html>

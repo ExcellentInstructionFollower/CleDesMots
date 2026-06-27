@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Cles des Mots</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+    }
+
+    /* IMAGE BAR (ORIGINAL HEADER IMAGE) */
+    /* RESPONSIVE RULES */
+	 .image-bar {
+        	width: 100%;
+        	height: 100px;
+        	overflow: hidden;
+		position: fixed;
+		top: 50px;
+		background-color: black;
+	}
+
+
+    .image-bar img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+    }
+
+    @media (max-width: 900px) {	
+	    .image-bar {
+        	top: 50;	
+		height: 100px;		
+    			}		
+	}			
+
+
+    /* NAVIGATION BAR — NOW FIXED */
+    nav {
+        background: #222;
+        color: white;
+        padding: 10px 0;
+        position: fixed;        /* FIXED AT TOP */
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 9999;          /* ALWAYS ABOVE IMAGES */
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav ul > li {
+        display: flex;
+        align-items: center;
+        position: relative;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    nav ul > li > a {
+        display: block;
+        padding: 8px 12px;
+        text-decoration: none;
+        color: inherit;
+        line-height: 24px;
+    }
+
+    nav li:hover {
+        color: #ffcc00;
+    }
+
+    /* DROPDOWN */
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: #222;
+        padding: 10px 0;
+        list-style: none;
+        margin: 0;
+        border-radius: 4px;
+        min-width: 180px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        z-index: 10000;
+    }
+
+    .dropdown-content li {
+        padding: 10px 20px;
+        white-space: nowrap;
+        font-weight: normal;
+    }
+
+    .dropdown-content li:hover {
+        background: #333;
+        color: #ffcc00;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+
+    /* MOBILE MENU BUTTON */
+    .menu-toggle {
+        display: none;
+        font-size: 26px;
+        color: Black;
+        cursor: pointer;
+        padding: 10px 20px;
+        position: absolute;
+        left: 0;
+        top: 5px;
+        z-index: 10001; /* ABOVE EVERYTHING */
+    }
+
+    /* RESPONSIVE RULES */
+    @media (max-width: 900px) {
+        nav ul {
+            gap: 20px;
+        }
+    }
+
+    @media (max-width: 700px) {
+        .menu-toggle {
+            display: block;
+        }
+
+        nav ul {
+            display: none;
+            flex-direction: column;
+            background: #222;
+            width: 100%;
+            padding: 0;
+        }
+
+        nav ul.show {
+            display: flex;
+        }
+
+        nav li {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .dropdown-content {
+            position: static;
+            box-shadow: none;
+            background: #333;
+            display: none;
+        }
+
+        .dropdown.open .dropdown-content {
+            display: block;
+        }
+    }
+
+
+
+
+
+
+
+
+
+</style>
+
+<script>
+    // Mobile menu toggle
+    function toggleMenu() {
+        document.getElementById("nav-list").classList.toggle("show");
+    }
+
+    // Mobile dropdown toggle
+    function toggleDropdown(el) {
+        if (window.innerWidth <= 700) {
+            el.classList.toggle("open");
+        }
+    }
+</script>
+
+</head>
+
+<body>
+
+<div class="image-bar">
+	    <img src="Resources/Images/Logo PC.png" alt="Choir Header Image">
+</div>
+
+<nav>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <ul id="nav-list">
+        <li><a href="index.html">Home</a></li>
+
+        <li class="dropdown" onclick="toggleDropdown(this)">
+            <a href="#">About</a>
+            <ul class="dropdown-content">
+                <li><a href="History.html">Choir History</a></li>
+                <li><a href="Committee.html">The Committee</a></li>
+                <li><a href="Repertoire.html">Repertoire</a></li>
+            </ul>
+        </li>
+
+        <li class="dropdown" onclick="toggleDropdown(this)">
+            <a href="#">Coming Events</a>
+            <ul class="dropdown-content">
+                <li><a href="Concert1.html">Spring Concert</a></li>
+                <li><a href="Concert2.html">Anniversary Concert</a></li>
+                <li><a href="Concert3.html">Winter Concert</a></li>
+            </ul>
+        </li>
+
+        <li class="dropdown" onclick="toggleDropdown(this)">
+            <a href="#">Products</a>
+            <ul class="dropdown-content">
+                <li><a href="Sale_Partitions.html">Partitions</a></li>
+                <li><a href="Sale_CDs.html">CDs</a></li>
+                <li><a href="Sale_Web_Services.html">Web Services</a></li>
+            </ul>
+        </li>
+
+        <li><a href="Choir_Password.html">Choir Area</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+        <li><a href="Partners.html">Partners</a></li>
+    </ul>
+</nav>
+
+
+</body>
+</html>

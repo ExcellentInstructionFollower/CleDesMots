@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Interactive Three‑Panel Layout</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+    }
+
+    /* Banner */
+    .banner {
+        background: #2a4d8f;
+        color: white;
+        padding: 20px;
+        text-align: center;
+        font-size: 2rem;
+        font-weight: bold;
+    }
+
+    /* Main container */
+    .container {
+        display: flex;
+        flex-direction: row;
+        height: calc(100vh - 100px);
+    }
+
+    /* Three vertical areas */
+    .panel {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    .panel:nth-child(1) {
+        background: #ffffff;
+        border-right: 2px solid #ddd;
+    }
+
+    .panel:nth-child(2) {
+        background: #fafafa;
+        border-right: 2px solid #ddd;
+    }
+
+    .panel:nth-child(3) {
+        background: #ffffff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Bullet list styling */
+    ul {
+        list-style-type: disc;
+        padding-left: 20px;
+        cursor: pointer;
+    }
+
+    li {
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+    }
+
+    li:hover {
+        color: #2a4d8f;
+    }
+
+    /* Image styling */
+    #imageArea img {
+        max-width: 90%;
+        max-height: 90%;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+</style>
+</head>
+<body>
+
+<div class="banner">My Interactive Page</div>
+
+<div class="container">
+    <!-- Panel 1: Bullet list -->
+    <div class="panel">
+        <ul id="topicList">
+            <li data-topic="topic1">Mountains</li>
+            <li data-topic="topic2">Oceans</li>
+            <li data-topic="topic3">Forests</li>
+        </ul>
+    </div>
+
+    <!-- Panel 2: Text area -->
+    <div class="panel" id="textArea">
+        <h2>Click a topic to learn more</h2>
+        <p>Select an item from the list on the left.</p>
+    </div>
+
+    <!-- Panel 3: Image area -->
+    <div class="panel" id="imageArea">
+        <img src="" alt="" id="topicImage" style="display:none;">
+    </div>
+</div>
+
+<script>
+    // Data for each bullet point
+const content = {
+    topic1: {
+        text: "<h2>Mountains</h2><p>Mountains are majestic landforms rising high above the surrounding terrain. They are formed by tectonic forces or volcanism and often host unique ecosystems.</p>",
+        img: "https://picsum.photos/id/1018/800/600"
+    },
+    topic2: {
+        text: "<h2>Oceans</h2><p>Oceans cover more than 70% of Earth's surface. They regulate climate, support vast biodiversity, and are essential to life on our planet.</p>",
+        img: "https://picsum.photos/id/1011/800/600"
+    },
+    topic3: {
+        text: "<h2>Forests</h2><p>Forests are complex ecosystems filled with trees, plants, animals, and microorganisms. They produce oxygen, store carbon, and support countless species.</p>",
+        img: "https://picsum.photos/id/1020/800/600"
+    }
+};
+
+    const list = document.getElementById("topicList");
+    const textArea = document.getElementById("textArea");
+    const image = document.getElementById("topicImage");
+
+    list.addEventListener("click", (e) => {
+        if (e.target.tagName === "LI") {
+            const key = e.target.dataset.topic;
+            const item = content[key];
+
+            // Update text
+            textArea.innerHTML = item.text;
+
+            // Update image
+            image.src = item.img;
+            image.style.display = "block";
+        }
+    });
+</script>
+
+</body>
+</html>

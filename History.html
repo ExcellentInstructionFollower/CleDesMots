@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Cles des Mots</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+	/* IMAGE BAR */
+	.image-bar {
+	    width: 100%;
+	    height: 150px; /* Adjust height as needed */
+	    overflow: hidden;
+	}
+
+	.image-bar img {
+    		width: 100%;
+    		height: 100%;
+    		object-fit: cover;
+    		display: block;
+	}
+
+        /* NAVIGATION BAR */
+        nav {
+            background: #222;
+            color: white;
+            padding: 15px 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 0;
+            padding: 0;
+        }
+
+	li a {
+		display:block
+		padding: 8px 12px;
+		text-decoration: none;
+		color: inherit;
+	}
+
+	li a:hover {
+		background: #222;
+	}
+
+        nav li {
+            cursor: pointer;
+            font-weight: bold;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav li:hover {
+            color: #ffcc00;
+        }
+
+        /* DROPDOWN */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #222;
+            padding: 10px 0;
+            list-style: none;
+            margin: 0;
+            border-radius: 4px;
+            min-width: 180px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .dropdown-content li {
+            padding: 10px 20px;
+            white-space: nowrap;
+            font-weight: normal;
+        }
+
+        .dropdown-content li:hover {
+            background: #333;
+            color: #ffcc00;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+
+        /* CENTRAL INTERACTIVE SECTION */
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 20px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .left-list ul {
+            list-style: disc;
+            padding-left: 20px;
+        }
+
+        .left-list li {
+            margin-bottom: 12px;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+
+        .left-list li:hover {
+            color: #cc8800;
+        }
+
+        .left-list li.active {
+            font-weight: bold;
+            color: #ff9900;
+        }
+
+        .middle-text {
+            background: white;
+            padding: 20px;
+            border-radius: 6px;
+            min-height: 200px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .right-image img {
+            width: 100%;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="image-bar">
+    	<img src="https://picsum.photos/id/1005/1600/300" alt="Choir Header Image">
+    </div>
+    <!-- NAVIGATION -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+
+            <li class="dropdown">
+                About
+                <ul class="dropdown-content">
+                    <li><a href="History.html">Choir History</a></li>
+                    <li><a href="Committee.html">The Committee</a></li>
+                    <li><a href="Repertoire.html">Repertoire</a></li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+		Coming Events
+                <ul class="dropdown-content">
+                    <li><a href="Concert1.html">Spring Concert</a></li>
+                    <li><a href="Concert2.html">Anniversary Concert</a></li>
+                    <li><a href="Concert3.html">Winter Concert</a></li>
+                </ul>
+	    </li>
+            <li class="dropdown">
+		Products
+                <ul class="dropdown-content">
+                    <li><a href="Sale_Partitions.html">Partitions</a></li>
+                    <li><a href="Sale_CDs.html">CDs</a></li>
+                    <li><a href="Sale_Web_Services.html">Web Services</a></li>
+                </ul>
+            	<li><a href="Choir_Password.html">Choir Area</a></li>
+            	<li><a href="Contact.html">Contact</a></li>
+            	<li><a href="Partners.html">Partners</a></li>
+	    </li>
+        </ul>
+    </nav>
+
+    <!-- INTERACTIVE CONTENT SECTION -->
+    <div class="content-wrapper">
+
+        <!-- LEFT LIST -->
+        <div class="left-list">
+            <ul>
+                <li data-id="0" class="active">Founding</li>
+                <li data-id="1">First Concerts</li>
+                <li data-id="2">Friends</li>
+                <li data-id="3">Social</li>
+                <li data-id="4">Future</li> 
+            </ul>
+        </div>
+
+        <!-- MIDDLE TEXT -->
+        <div class="middle-text" id="middleText">
+            The Choir was founded in 1858 during the November 11th Celebration
+        </div>
+
+        <!-- RIGHT IMAGE -->
+        <div class="right-image">
+            <img id="rightImage" src="Resources/Images/Founding.png" alt="our Founding">
+        </div>
+
+    </div>
+
+    <script>
+        const textBlocks = [
+            "The Choir was founded in 1858 during the November 11th Celebration",
+            "Our First concerts were held in the local Church and from those Acorns the Choir Rose to new Heights",
+            "We has worked with the Trompe de Chasse and Geghis Khan performing many enjoyable and genocidal concerts.",
+            "Our Choir has a thriving social life. we like to think of ourselves as one big dysfunctional Family.",
+            "In future we hope to invade poland and bring about a 1000 year empire ...... of song"
+        ];
+
+        const imageBlocks = [
+            "Resources/Images/Founding.png",
+            "Resources/Images/Concerts.png",
+            "Resources/Images/Partners.png",
+            "Resources/Images/Family.png",
+            "Resources/Images/Future.png"
+        ];
+
+        const listItems = document.querySelectorAll(".left-list li");
+        const middleText = document.getElementById("middleText");
+        const rightImage = document.getElementById("rightImage");
+
+        listItems.forEach(item => {
+            item.addEventListener("click", () => {
+                listItems.forEach(li => li.classList.remove("active"));
+                item.classList.add("active");
+
+                const id = item.getAttribute("data-id");
+                middleText.textContent = textBlocks[id];
+                rightImage.src = imageBlocks[id];
+            });
+        });
+    </script>
+
+</body>
+</html>

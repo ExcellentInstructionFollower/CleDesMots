@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Cles des Mots</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+	/* IMAGE BAR */
+	.image-bar {
+	    width: 100%;
+	    height: 150px; /* Adjust height as needed */
+	    overflow: hidden;
+	}
+
+	.image-bar img {
+    		width: 100%;
+    		height: 100%;
+    		object-fit: cover;
+    		display: block;
+	}
+
+        /* NAVIGATION BAR */
+        nav {
+            background: #222;
+            color: white;
+            padding: 15px 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 0;
+            padding: 0;
+        }
+
+	li a {
+		display:block
+		padding: 8px 12px;
+		text-decoration: none;
+		color: inherit;
+	}
+
+	li a:hover {
+		background: #222;
+	}
+
+        nav li {
+            cursor: pointer;
+            font-weight: bold;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav li:hover {
+            color: #ffcc00;
+        }
+
+        /* DROPDOWN */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #222;
+            padding: 10px 0;
+            list-style: none;
+            margin: 0;
+            border-radius: 4px;
+            min-width: 180px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .dropdown-content li {
+            padding: 10px 20px;
+            white-space: nowrap;
+            font-weight: normal;
+        }
+
+        .dropdown-content li:hover {
+            background: #333;
+            color: #ffcc00;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+/* TWO‑COLUMN INTERACTIVE LISTS */
+.two-column-container {
+    display: flex;
+    width: 100%;
+    margin-top: 40px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.left-list {
+    width: 25%;
+    padding-right: 20px;
+}
+
+.left-list ul {
+    list-style: none;
+    padding: 0;
+}
+
+.left-list li {
+    font-size: 1.4rem;      /* Larger font */
+    font-weight: bold;      /* Bold */
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.left-list li:hover {
+    color: #cc8800;
+}
+
+.middle-list {
+    width: 75%;
+    background: white;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.middle-list ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.middle-list a:hover {
+    background: transparent;
+    color: #cc8800;   /* keep your hover colour */
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="image-bar">
+    	<img src="https://picsum.photos/id/1005/1600/300" alt="Choir Header Image">
+    </div>
+    <!-- NAVIGATION -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+
+            <li class="dropdown">
+                About
+                <ul class="dropdown-content">
+                    <li><a href="History.html">Choir History</a></li>
+                    <li><a href="Committee.html">The Committee</a></li>
+                    <li><a href="Repertoire.html">Repertoire</a></li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+		Coming Events
+                <ul class="dropdown-content">
+                    <li><a href="Concert1.html">Spring Concert</a></li>
+                    <li><a href="Concert2.html">Anniversary Concert</a></li>
+                    <li><a href="Concert3.html">Winter Concert</a></li>
+                </ul>
+	    </li>
+            <li class="dropdown">
+		Products
+                <ul class="dropdown-content">
+                    <li><a href="Sale_Partitions.html">Partitions</a></li>
+                    <li><a href="Sale_CDs.html">CDs</a></li>
+                    <li><a href="Sale_Web_Services.html">Web Services</a></li>
+                </ul>
+            	<li><a href="Choir_Password.html">Choir Area</a></li>
+            	<li><a href="Contact.html">Contact</a></li>
+            	<li><a href="Partners.html">Partners</a></li>
+	    </li>
+        </ul>
+    </nav>
+
+
+<!-- TWO‑LIST INTERACTIVE SECTION -->
+<div class="two-column-container">
+    <div class="left-list">
+        <ul>
+            <li onclick="updateMiddleList('Classical')">Classical</li>
+            <li onclick="updateMiddleList('Sacred')">Sacred</li>
+            <li onclick="updateMiddleList('Sea Shanties')">Sea Shanties</li>
+            <li onclick="updateMiddleList('Gospel')">Gospel</li>
+            <li onclick="updateMiddleList('Chansons')">Chansons</li>
+            <li onclick="updateMiddleList('Foreign Language')">Foreign Language</li>
+            <li onclick="updateMiddleList('Christmas')">Christmas</li>
+        </ul>
+    </div>
+
+    <div class="middle-list">
+        <ul id="dynamicList">
+            <!-- Filled dynamically -->
+        </ul>
+    </div>
+</div>
+
+<script>
+/* MASTER DATA LIST */
+const repertoire = {
+    "Classical": [
+        { name: "Adiemus", link: "https://www.amazon.com/music/player/albums/B0GTQ12NLB?marketplaceId=ATVPDKIKX0DER&musicTerritory=US&trackAsin=B0GTPXR5XM/ref=zg_bsnr_g_digital-music-track_d_sccl_1/130-3622708-3593727?psc=1" },
+        { name: "Salve Regina", link: "https://www.amazon.com/music/player/albums/B0GTQ12NLB?marketplaceId=ATVPDKIKX0DER&musicTerritory=US&trackAsin=B0GTPXR5XM/ref=zg_bsnr_g_digital-music-track_d_sccl_1/130-3622708-3593727?psc=1" }
+    ],
+    "Sacred": [
+        { name: "Hallelujah", link: "scores/hallelujah.pdf" },
+        { name: "Salve Regina", link: "scores/salve_regina.pdf" }
+    ],
+    "Sea Shanties": [
+        { name: "Hiss eh Oh", link: "scores/hiss_eh_oh.pdf" },
+        { name: "The one with actions", link: "scores/actions_shanty.pdf" }
+    ],
+    "Gospel": [
+        { name: "Nobody Knows", link: "scores/nobody_knows.pdf" },
+        { name: "Sister Act Medley", link: "scores/sister_act_medley.pdf" }
+    ],
+    "Chansons": [
+        { name: "Aznavore Medley", link: "scores/aznavour_medley.pdf" },
+        { name: "She", link: "scores/she.pdf" }
+    ],
+    "Foreign Language": [
+        { name: "Adiemmus", link: "scores/adiemmus.pdf" },
+        { name: "Salve Regina", link: "scores/salve_regina.pdf" },
+        { name: "Beatles stuff", link: "scores/beatles.pdf" },
+        { name: "African doofer", link: "scores/african.pdf" }
+    ],
+    "Christmas": [
+        { name: "Noel Jazz", link: "scores/noel_jazz.pdf" },
+        { name: "Petite Papa Noel", link: "scores/petite_papa_noel.pdf" }
+    ]
+};
+
+/* UPDATE RIGHT-HAND LIST */
+function updateMiddleList(section) {
+    const list = document.getElementById("dynamicList");
+    list.innerHTML = "";
+
+    const items = repertoire[section] || [];
+
+    items.forEach(item => {
+        const li = document.createElement("li");
+
+        const a = document.createElement("a");
+        a.textContent = item.name;
+        a.href = item.link;
+        a.target = "_blank";
+
+        li.appendChild(a);
+        list.appendChild(li);
+    });
+}
+
+// Load default category
+updateMiddleList("Classical");
+</script>
+
+</body>
+</html>
